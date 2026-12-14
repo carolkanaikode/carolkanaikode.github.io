@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ക്രിസ്മസ് കരോൾ ഗാനങ്ങൾ</title>
+<title>സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി – ക്രിസ്തുമസ് കരോൾ ഗാനങ്ങൾ</title>
 <meta name="claude:search" content="A Malayalam Christmas carol songbook. Visitors search songs in Malayalam or Manglish, read lyrics, view the original sheet image, open the YouTube video and share on WhatsApp. Night-sky design with hanging paper stars.">
-<meta name="description" content="മലയാളം ക്രിസ്മസ് കരോൾ ഗാനങ്ങളും വരികളും">
-<meta property="og:title" content="ക്രിസ്മസ് കരോൾ ഗാനങ്ങൾ">
-<meta property="og:description" content="Malayalam Christmas carol songs and lyrics">
+<meta name="description" content="സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി – ക്രിസ്തുമസ് കരോൾ ഗാനങ്ങൾ">
+<meta property="og:title" content="സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി">
+<meta property="og:image" content="https://carolkanaikode.github.io/images/IMG-20260817-WA0003.jpg">
+<meta property="og:description" content="ക്രിസ്തുമസ് കരോൾ ഗാനങ്ങൾ">
 <meta name="theme-color" content="#121a3f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23f6bc45' d='M50 4l12 32h34L69 57l10 34-29-20-29 20 10-34L4 36h34z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,8 +31,9 @@ header{text-align:center;background:linear-gradient(var(--night2),var(--night));
 .hang:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
 @keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
 @media (prefers-reduced-motion:reduce){.hang{animation:none}}
-header h1{font-size:clamp(1.6rem,6.5vw,2.5rem);padding:6px 14px 0}
-header p{color:#c9cdec}
+.front{display:block;width:calc(100% - 28px);max-width:692px;height:auto;margin:0 auto;border-radius:14px}
+header h1{font-size:clamp(1.3rem,5.4vw,2rem);padding:12px 14px 0}
+header p{color:var(--gold);font-size:clamp(1.15rem,4.6vw,1.5rem);font-weight:700;padding:0 14px}
 
 .tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
 .tools input{grid-column:1/-1;width:100%;min-height:52px;border-radius:26px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);padding:8px 20px;font-size:1.05rem}
@@ -70,7 +72,7 @@ dialog::backdrop{background:#000c;overflow:hidden;overscroll-behavior:contain}
 .bar{display:flex;gap:8px;padding:10px;justify-content:flex-end}
 .pages{flex:1;overflow:auto}
 .pages img{display:block;width:100%;height:auto;margin-bottom:8px}
-body.reading .stars,body.reading header p{display:none}
+body.reading .stars,body.reading .front,body.reading header p{display:none}
 body.reading header{padding-bottom:6px}
 body.reading header h1{font-size:1.1rem;padding-top:8px}
 footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
@@ -79,6 +81,7 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
 <body>
 <header>
   <svg class="stars" id="stars" viewBox="0 0 360 128" aria-hidden="true"></svg>
+  <img class="front" src="images/IMG-20260817-WA0003.jpg" alt="സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി" width="1600" height="874">
   <h1 id="siteName"></h1>
   <p id="tagline"></p>
 </header>
@@ -115,8 +118,8 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
 <script>
 /* ============ SETTINGS — edit only this block ============ */
 const CONFIG = {
-  siteName: 'ക്രിസ്മസ് കരോൾ ഗാനങ്ങൾ',
-  tagline: 'Malayalam Christmas carol songs',
+  siteName: 'സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി',
+  tagline: 'ക്രിസ്തുമസ് കരോൾ ഗാനങ്ങൾ',
   footer: 'സമാധാനത്തിന്റെ ക്രിസ്മസ് ആശംസകൾ',
   // Paste your Google Sheet "Publish to web → CSV" link between the quotes.
   // While this is empty, the sample songs below are shown.
