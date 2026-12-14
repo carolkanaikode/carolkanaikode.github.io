@@ -242,7 +242,7 @@ function use(list, note){
   render(note);
   route();
 }
-const NUMBER = /^\s*song\s*no\.?\s*-?\s*(\d+)\s*/i;
+const NUMBER = /^\s*(?:song\s*)?no\.?\s*-?\s*(\d+)\s*/i;
 function fillPickers(){
   const items = songs.map((s, i) => {
     const name = s.title.replace(NUMBER, '') || s.title;
