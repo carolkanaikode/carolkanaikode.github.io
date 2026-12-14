@@ -87,8 +87,8 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
   <section id="home">
     <div class="tools" role="search">
       <input id="q" type="search" placeholder="പാട്ട് തിരയുക / shantha rathri" aria-label="പാട്ട് തിരയുക (search songs)" autocomplete="off">
-      <select id="singer" aria-label="ഗായകർ (singer)"></select>
-      <select id="album" aria-label="ആൽബം (album)"></select>
+      <select id="byNumber" aria-label="പാട്ട് നമ്പർ (song number)"></select>
+      <select id="byName" aria-label="ഇംഗ്ലീഷ് അക്ഷരക്രമം (songs A to Z)"></select>
     </div>
     <p class="note" id="status" role="status">പാട്ടുകൾ എടുക്കുന്നു…</p>
     <div class="sheet" id="sheet" hidden><ul id="list"></ul><div class="empty" id="empty" hidden></div></div>
@@ -196,7 +196,7 @@ function prepare(rows){
     const base = ((r.id || r.manglish || toLatin(r.title)).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')) || 'song';
     let id = base, n = 2; while (used.has(id)) id = base + '-' + n++;
     used.add(id);
-    const s = {id, title:r.title, singer:r.singer || '', album:r.album || '', lyrics:r.lyrics || '',
+    const s = {id, title:r.title, manglish:r.manglish || '', singer:r.singer || '', album:r.album || '', lyrics:r.lyrics || '',
       youtube: youtubeUrl(r.youtube), images:(r.image || '').split('|').map(imageUrl).filter(Boolean)};
     s.kTitle = keys(r.title + ' ' + (r.manglish || ''));
     s.kInfo = keys(s.singer + ' ' + s.album);
@@ -233,17 +233,20 @@ async function load(){
 
 function use(list, note){
   songs = list;
-  fillSelect($('singer'), 'എല്ലാ ഗായകരും', 'singer');
-  fillSelect($('album'), 'എല്ലാ ആൽബങ്ങളും', 'album');
+  fillPickers();
   $('sheet').hidden = false;
   render(note);
   route();
 }
-function fillSelect(sel, all, field){
-  const keep = sel.value;
-  const values = [...new Set(songs.map(s => s[field]).filter(Boolean))].sort((a,b) => a.localeCompare(b,'ml'));
-  sel.replaceChildren(new Option(all, ''), ...values.map(v => new Option(v, v)));
-  sel.value = values.includes(keep) ? keep : '';
+const NUMBER = /^\s*song\s*no\.?\s*-?\s*(\d+)\s*/i;
+function fillPickers(){
+  const items = songs.map((s, i) => {
+    const name = s.title.replace(NUMBER, '') || s.title;
+    return {id:s.id, name, no:Number(NUMBER.exec(s.title)?.[1]) || i + 1, en:s.manglish || toLatin(cleanMl(name))};
+  });
+  const fill = (sel, first, list, label) => sel.replaceChildren(new Option(first, ''), ...list.map(x => new Option(label(x), x.id)));
+  fill($('byNumber'), 'പാട്ട് നമ്പർ', [...items].sort((a,b) => a.no - b.no), x => x.no + '. ' + x.name);
+  fill($('byName'), 'A–Z (English)', [...items].sort((a,b) => a.en.localeCompare(b.en, 'en', {sensitivity:'base'})), x => x.en + ' (' + x.no + ')');
 }
 
 /* ---------- list ---------- */
@@ -259,7 +262,6 @@ function starIcon(i){
 function render(note){
   const words = $('q').value.trim().split(/\s+/).filter(Boolean).map(keys).filter(k => k[0] || k[1]);
   shown = songs
-    .filter(s => (!$('singer').value || s.singer === $('singer').value) && (!$('album').value || s.album === $('album').value))
     .map((s, i) => {
       let rank = 0, line = '';
       for (const w of words){
@@ -371,7 +373,14 @@ $('tagline').textContent = CONFIG.tagline;
 $('footer').textContent = CONFIG.footer;
 const savedSize = parseFloat(store.get('carol-size'));
 if (savedSize) document.documentElement.style.setProperty('--lyric', savedSize + 'rem');
-$('q').oninput = $('singer').onchange = $('album').onchange = () => render();
+$('q').oninput = () => render();
+$('byNumber').onchange = $('byName').onchange = e => {
+  const id = e.target.value;
+  if (!id) return;
+  e.target.value = '';
+  listScroll = scrollY; cameFromList = true;
+  location.hash = 'song-' + id;
+};
 load();
 </script>
 </body>
