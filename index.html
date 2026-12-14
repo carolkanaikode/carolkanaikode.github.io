@@ -106,7 +106,7 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
   </section>
 </main>
 
-<dialog id="viewer" aria-label="ഒറിജിനൽ പേജ്" closedby="any">
+<dialog id="viewer" aria-label="Lyrics Photo" closedby="any">
   <div class="bar">
     <button type="button" class="btn" id="zoomOut" aria-label="ചെറുതാക്കുക (zoom out)">−</button>
     <button type="button" class="btn" id="zoomIn" aria-label="വലുതാക്കുക (zoom in)">+</button>
@@ -304,7 +304,7 @@ function showSong(s){
   if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം'}));
   actions.append(el('a', {className:'btn wa', target:'_blank', rel:'noopener', textContent:'WhatsApp-ൽ പങ്കിടുക',
     href:'https://wa.me/?text=' + encodeURIComponent(`🎄 ${s.title}${s.singer ? '\n' + s.singer : ''}\n${link}`)}));
-  if (s.lyrics && s.images.length) actions.append(el('button', {type:'button', className:'btn', textContent:'ഒറിജിനൽ കാണുക', onclick:() => openViewer(s)}));
+  if (s.lyrics && s.images.length) actions.append(el('button', {type:'button', className:'btn', textContent:'View Lyrics Photo', onclick:() => openViewer(s)}));
   view.append(actions);
 
   if (s.lyrics){
