@@ -144,6 +144,7 @@ const SAMPLES = [
 ];
 
 const $ = id => document.getElementById(id);
+const zoomIcon = d => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="display:block"><circle cx="10.5" cy="10.5" r="7"/><path d="M15.8 15.8 21 21' + d + '"/></svg>';
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
 const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
 let songs = [], shown = [], listScroll = 0, cameFromList = false;
@@ -309,8 +310,8 @@ function showSong(s){
 
   if (s.lyrics){
     view.append(el('div', {className:'size'},
-      el('button', {type:'button', className:'btn', textContent:'അ−', ariaLabel:'അക്ഷരം ചെറുതാക്കുക (smaller text)', onclick:() => resize(-.15)}),
-      el('button', {type:'button', className:'btn', textContent:'അ+', ariaLabel:'അക്ഷരം വലുതാക്കുക (larger text)', onclick:() => resize(.15)})),
+      el('button', {type:'button', className:'btn', innerHTML:zoomIcon('M7.5 10.5h6'), title:'Zoom out', ariaLabel:'അക്ഷരം ചെറുതാക്കുക (smaller text)', onclick:() => resize(-.15)}),
+      el('button', {type:'button', className:'btn', innerHTML:zoomIcon('M7.5 10.5h6M10.5 7.5v6'), title:'Zoom in', ariaLabel:'അക്ഷരം വലുതാക്കുക (larger text)', onclick:() => resize(.15)})),
       el('div', {className:'lyrics', textContent:s.lyrics}));
   } else if (s.images.length){
     s.images.forEach((src, i) => {
