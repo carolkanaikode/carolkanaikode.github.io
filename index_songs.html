@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ക്രിസ്മസ് കരോൾ ഗാനങ്ങൾ</title>
+<meta name="claude:search" content="A Malayalam Christmas carol songbook. Visitors search songs in Malayalam or Manglish, read lyrics, view the original sheet image, open the YouTube video and share on WhatsApp. Night-sky design with hanging paper stars.">
+<meta name="description" content="മലയാളം ക്രിസ്മസ് കരോൾ ഗാനങ്ങളും വരികളും">
+<meta property="og:title" content="ക്രിസ്മസ് കരോൾ ഗാനങ്ങൾ">
+<meta property="og:description" content="Malayalam Christmas carol songs and lyrics">
+<meta name="theme-color" content="#121a3f">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath fill='%23f6bc45' d='M50 4l12 32h34L69 57l10 34-29-20-29 20 10-34L4 36h34z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manjari:wght@400;700&family=Noto+Serif+Malayalam:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--night:#121a3f;--night2:#222f66;--paper:#fffdf7;--ink:#1b1f33;--muted:#5b6078;--line:#e6e0cf;--gold:#f6bc45;--red:#b8263c;--green:#17684a;--lyric:1.2rem}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none!important}
+body{font-family:Manjari,'Noto Sans Malayalam',system-ui,sans-serif;background:var(--night);color:var(--paper);line-height:1.6;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+h1,h2{font-family:'Noto Serif Malayalam',serif;line-height:1.45;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}
+button,a.btn{cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+header{text-align:center;background:linear-gradient(var(--night2),var(--night));padding-bottom:18px}
+.stars{display:block;width:100%;max-width:720px;height:128px;margin:0 auto}
+.hang{transform-box:fill-box;transform-origin:50% 0;animation:sway 5s ease-in-out infinite alternate}
+.hang:nth-of-type(2n){animation-duration:6.5s;animation-delay:-2s}
+@keyframes sway{from{transform:rotate(-3deg)}to{transform:rotate(3deg)}}
+@media (prefers-reduced-motion:reduce){.hang{animation:none}}
+header h1{font-size:clamp(1.6rem,6.5vw,2.5rem);padding:6px 14px 0}
+header p{color:#c9cdec}
+
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:4px 0 12px}
+.tools input{grid-column:1/-1;width:100%;min-height:52px;border-radius:26px;border:2px solid var(--gold);background:var(--paper);color:var(--ink);padding:8px 20px;font-size:1.05rem}
+.tools select{width:100%;min-width:0;min-height:44px;border-radius:10px;border:1px solid #48558f;background:var(--night2);padding:6px 10px}
+.note{color:#c9cdec;font-size:.95rem;margin:0 0 8px}
+.sheet{background:var(--paper);color:var(--ink);border-radius:14px;overflow:hidden}
+#list{list-style:none}
+#list li+li{border-top:1px solid var(--line)}
+#list a{display:flex;gap:12px;align-items:center;padding:13px 14px;color:inherit;text-decoration:none}
+#list a:hover{background:#fbf3dc}
+#list svg{flex:none;width:22px;height:22px}
+#list b{display:block;font-size:1.15rem;line-height:1.5}
+#list small{display:block;color:var(--muted);font-size:.95rem;overflow-wrap:anywhere}
+#list em{display:block;font-style:normal;color:var(--green);font-size:.95rem}
+.empty{padding:28px 18px;text-align:center}
+
+.back{display:inline-block;color:var(--gold);padding:12px 0;text-decoration:none;font-weight:700}
+article{padding:20px 16px}
+article h2{font-size:1.5rem;color:var(--red)}
+.meta{color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:22px;padding:6px 18px;text-decoration:none;font-weight:700;background:#ece7d8;color:var(--ink)}
+.btn.wa{background:var(--green);color:#fff}
+.btn.yt{background:var(--red);color:#fff}
+.size{display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
+.lyrics{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--lyric);line-height:1.95;margin-top:8px}
+.scan{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
+.turn{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
+.turn a{color:var(--paper);border:1px solid #48558f}
+.turn a.btn{background:transparent}
+
+dialog{margin:auto;width:min(900px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;border:0;background:#0b0f26;color:var(--paper)}
+dialog[open]{display:flex;flex-direction:column}
+dialog:modal{overscroll-behavior:contain}
+dialog::backdrop{background:#000c;overflow:hidden;overscroll-behavior:contain}
+.bar{display:flex;gap:8px;padding:10px;justify-content:flex-end}
+.pages{flex:1;overflow:auto}
+.pages img{display:block;width:100%;height:auto;margin-bottom:8px}
+body.reading .stars,body.reading header p{display:none}
+body.reading header{padding-bottom:6px}
+body.reading header h1{font-size:1.1rem;padding-top:8px}
+footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
+</style>
+</head>
+<body>
+<header>
+  <svg class="stars" id="stars" viewBox="0 0 360 128" aria-hidden="true"></svg>
+  <h1 id="siteName"></h1>
+  <p id="tagline"></p>
+</header>
+
+<main class="wrap">
+  <section id="home">
+    <div class="tools" role="search">
+      <input id="q" type="search" placeholder="പാട്ട് തിരയുക / shantha rathri" aria-label="പാട്ട് തിരയുക (search songs)" autocomplete="off">
+      <select id="singer" aria-label="ഗായകർ (singer)"></select>
+      <select id="album" aria-label="ആൽബം (album)"></select>
+    </div>
+    <p class="note" id="status" role="status">പാട്ടുകൾ എടുക്കുന്നു…</p>
+    <div class="sheet" id="sheet" hidden><ul id="list"></ul><div class="empty" id="empty" hidden></div></div>
+  </section>
+
+  <section id="song" hidden>
+    <a class="back" href="#songs" id="back">‹ എല്ലാ പാട്ടുകളും</a>
+    <article class="sheet" id="view"></article>
+    <nav class="turn" id="turn" aria-label="അടുത്ത പാട്ടുകൾ"></nav>
+  </section>
+</main>
+
+<dialog id="viewer" aria-label="ഒറിജിനൽ പേജ്" closedby="any">
+  <div class="bar">
+    <button type="button" class="btn" id="zoomOut" aria-label="ചെറുതാക്കുക (zoom out)">−</button>
+    <button type="button" class="btn" id="zoomIn" aria-label="വലുതാക്കുക (zoom in)">+</button>
+    <button type="button" class="btn yt" id="close">അടയ്ക്കുക</button>
+  </div>
+  <div class="pages" id="pages"></div>
+</dialog>
+
+<footer id="footer"></footer>
+
+<script>
+/* ============ SETTINGS — edit only this block ============ */
+const CONFIG = {
+  siteName: 'ക്രിസ്മസ് കരോൾ ഗാനങ്ങൾ',
+  tagline: 'Malayalam Christmas carol songs',
+  footer: 'സമാധാനത്തിന്റെ ക്രിസ്മസ് ആശംസകൾ',
+  // Paste your Google Sheet "Publish to web → CSV" link between the quotes.
+  // While this is empty, the sample songs below are shown.
+  sheetCsvUrl: ''
+};
+/* ========================================================= */
+
+const sampleScan = label => 'data:image/svg+xml,' + encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="800"><rect width="600" height="800" fill="#f4efdf"/><text x="300" y="120" font-size="34" text-anchor="middle" fill="#333">${label}</text>` +
+  Array.from({length:10},(_,i)=>`<rect x="90" y="${200+i*52}" width="${i%3?380:420}" height="12" fill="#bbb3a0"/>`).join('') + '</svg>');
+
+const SAMPLES = [
+  {id:'sample-1', title:'മാതൃക ഗാനം: നക്ഷത്രം', manglish:'mathruka ganam nakshatram', singer:'ഗായകന്റെ പേര് 1', album:'ആൽബം A', youtube:'https://www.youtube.com/',
+   lyrics:'ഇത് ഒരു മാതൃക വരിയാണ്\nഇവിടെ പാട്ടിന്റെ വരികൾ വരും\n\nഓരോ ഖണ്ഡത്തിനും ഇടയിൽ\nഒരു വരി ഒഴിച്ചിടുക', image:sampleScan('Sample page 1')},
+  {id:'sample-2', title:'മാതൃക ഗാനം: പുൽക്കൂട്', manglish:'mathruka ganam pulkoodu', singer:'ഗായികയുടെ പേര് 2', album:'ആൽബം B', youtube:'https://www.youtube.com/',
+   lyrics:'രണ്ടാമത്തെ മാതൃക ഗാനം\nനിങ്ങളുടെ വരികൾ ഇവിടെ ചേർക്കുക', image:''},
+  {id:'sample-3', title:'മാതൃക ഗാനം: ചിത്രം മാത്രം', manglish:'chithram mathram', singer:'ഗായകന്റെ പേര് 1', album:'ആൽബം A', youtube:'',
+   lyrics:'', image:sampleScan('Image-only song')}
+];
+
+const $ = id => document.getElementById(id);
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+const store = { get(k){ try { return localStorage.getItem(k); } catch { return null; } }, set(k,v){ try { localStorage.setItem(k,v); } catch {} } };
+let songs = [], shown = [], listScroll = 0, cameFromList = false;
+
+/* ---------- search: Malayalam and Manglish ---------- */
+const cleanMl = s => s.normalize('NFC')
+  .replace(/ണ്‍/g,'ൺ').replace(/ന്‍/g,'ൻ').replace(/ര്‍/g,'ർ').replace(/ല്‍/g,'ൽ').replace(/ള്‍/g,'ൾ')
+  .replace(/[​-‍]/g,'').replace(/ൻ്?റ/g,'ന്റ').toLowerCase();
+
+const CONS = {ക:'k',ഖ:'kh',ഗ:'g',ഘ:'gh',ങ:'ng',ച:'ch',ഛ:'ch',ജ:'j',ഝ:'jh',ഞ:'nj',ട:'t',ഠ:'t',ഡ:'d',ഢ:'d',ണ:'n',ത:'th',ഥ:'th',ദ:'d',ധ:'dh',ന:'n',പ:'p',ഫ:'ph',ബ:'b',ഭ:'bh',മ:'m',യ:'y',ര:'r',റ:'r',ല:'l',ള:'l',ഴ:'zh',വ:'v',ശ:'sh',ഷ:'sh',സ:'s',ഹ:'h'};
+const VOWEL = {അ:'a',ആ:'aa',ഇ:'i',ഈ:'ee',ഉ:'u',ഊ:'oo',ഋ:'ru',എ:'e',ഏ:'e',ഐ:'ai',ഒ:'o',ഓ:'o',ഔ:'au'};
+const SIGN = {'ാ':'aa','ി':'i','ീ':'ee','ു':'u','ൂ':'oo','ൃ':'ru','െ':'e','േ':'e','ൈ':'ai','ൊ':'o','ോ':'o','ൌ':'au','ൗ':'au','്':''};
+const OTHER = {'ൺ':'n','ൻ':'n','ർ':'r','ൽ':'l','ൾ':'l','ൿ':'k','ം':'m','ഃ':'h'};
+
+function toLatin(s){
+  s = s.replace(/റ്റ/g,'tt').replace(/ന്റ/g,'nt');
+  let out = '';
+  for (let i = 0; i < s.length; i++){
+    const c = s[i];
+    if (c in CONS){ out += CONS[c]; if (!(s[i+1] in SIGN)) out += 'a'; }
+    else out += VOWEL[c] ?? SIGN[c] ?? OTHER[c] ?? c;
+  }
+  return out;
+}
+// Makes spelling variants match: shanthi/santi, christmas/ക്രിസ്മസ്, raathri/rathri
+const fold = s => s.replace(/christ/g,'krist').replace(/stm/g,'sm').replace(/x/g,'ks').replace(/zh/g,'l')
+  .replace(/([tdsbkgjc])h/g,'$1').replace(/ph/g,'f').replace(/w/g,'v').replace(/ee/g,'i').replace(/oo/g,'u').replace(/d/g,'t')
+  .replace(/[^a-z0-9ഀ-ൿ]+/g,'').replace(/([a-z])\1+/g,'$1');
+const keys = s => { const ml = cleanMl(s); return [ml.replace(/\s+/g,''), fold(toLatin(ml))]; };
+const has = (hay, [ml, lat]) => (ml && hay[0].includes(ml)) || (lat && hay[1].includes(lat));
+
+/* ---------- data ---------- */
+function parseCsv(text){
+  const rows = []; let row = [], cell = '', quoted = false;
+  text = text.replace(/^﻿/,'').replace(/\r\n?/g,'\n');
+  for (let i = 0; i < text.length; i++){
+    const c = text[i];
+    if (quoted){
+      if (c !== '"') cell += c;
+      else if (text[i+1] === '"'){ cell += '"'; i++; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ','){ row.push(cell); cell = ''; }
+    else if (c === '\n'){ row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += c;
+  }
+  if (cell || row.length){ row.push(cell); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  if (!head.includes('title')) throw new Error('The sheet has no "title" column');
+  return rows.map(r => Object.fromEntries(head.map((h,i) => [h, (r[i] || '').trim()])));
+}
+
+function prepare(rows){
+  const used = new Set();
+  return rows.filter(r => r.title && !/^no$/i.test(r.publish || '')).map(r => {
+    const base = ((r.id || r.manglish || toLatin(r.title)).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')) || 'song';
+    let id = base, n = 2; while (used.has(id)) id = base + '-' + n++;
+    used.add(id);
+    const s = {id, title:r.title, singer:r.singer || '', album:r.album || '', lyrics:r.lyrics || '',
+      youtube: youtubeUrl(r.youtube), images:(r.image || '').split('|').map(imageUrl).filter(Boolean)};
+    s.kTitle = keys(r.title + ' ' + (r.manglish || ''));
+    s.kInfo = keys(s.singer + ' ' + s.album);
+    s.kLyrics = keys(s.lyrics);
+    return s;
+  });
+}
+function youtubeUrl(u){
+  try { const x = new URL((u || '').trim()); return /^https?:$/.test(x.protocol) && /(^|\.)(youtube\.com|youtu\.be)$/.test(x.hostname) ? x.href : ''; }
+  catch { return ''; }
+}
+function imageUrl(u){
+  u = u.trim();
+  return /^(https:\/\/|data:image\/)/.test(u) || (u && !/^[a-z]+:/i.test(u)) ? u : '';
+}
+
+async function load(){
+  if (!CONFIG.sheetCsvUrl){ use(prepare(SAMPLES), 'ഇവ മാതൃക പാട്ടുകളാണ് (sample songs).'); return; }
+  const saved = store.get('carol-csv');
+  if (saved) try { use(prepare(parseCsv(saved))); } catch {}
+  try {
+    const res = await fetch(CONFIG.sheetCsvUrl);
+    if (!res.ok) throw new Error(res.status);
+    const text = await res.text();
+    const fresh = prepare(parseCsv(text));
+    store.set('carol-csv', text);
+    use(fresh);
+  } catch (err) {
+    console.error(err);
+    const msg = songs.length ? 'പുതിയ പാട്ടുകൾ എടുക്കാനായില്ല. പഴയ ലിസ്റ്റ് കാണിക്കുന്നു.' : 'പാട്ടുകൾ എടുക്കാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് പേജ് വീണ്ടും തുറക്കുക.';
+    $('status').textContent = msg;
+  }
+}
+
+function use(list, note){
+  songs = list;
+  fillSelect($('singer'), 'എല്ലാ ഗായകരും', 'singer');
+  fillSelect($('album'), 'എല്ലാ ആൽബങ്ങളും', 'album');
+  $('sheet').hidden = false;
+  render(note);
+  route();
+}
+function fillSelect(sel, all, field){
+  const keep = sel.value;
+  const values = [...new Set(songs.map(s => s[field]).filter(Boolean))].sort((a,b) => a.localeCompare(b,'ml'));
+  sel.replaceChildren(new Option(all, ''), ...values.map(v => new Option(v, v)));
+  sel.value = values.includes(keep) ? keep : '';
+}
+
+/* ---------- list ---------- */
+const STAR = 'M12 1l3 7.6h8.2l-6.6 5 2.4 8.2-7-4.8-7 4.8 2.4-8.2-6.6-5H9z';
+function starIcon(i){
+  const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  svg.setAttribute('viewBox','0 0 24 24'); svg.setAttribute('aria-hidden','true');
+  const p = document.createElementNS('http://www.w3.org/2000/svg','path');
+  p.setAttribute('d', STAR); p.setAttribute('fill', ['#b8263c','#e0a220','#17684a'][i % 3]);
+  svg.append(p); return svg;
+}
+
+function render(note){
+  const words = $('q').value.trim().split(/\s+/).filter(Boolean).map(keys).filter(k => k[0] || k[1]);
+  shown = songs
+    .filter(s => (!$('singer').value || s.singer === $('singer').value) && (!$('album').value || s.album === $('album').value))
+    .map((s, i) => {
+      let rank = 0, line = '';
+      for (const w of words){
+        if (has(s.kTitle, w)) continue;
+        if (has(s.kInfo, w)) rank = Math.max(rank, 1);
+        else if (has(s.kLyrics, w)){ rank = 2; line ||= s.lyrics.split('\n').find(l => has(keys(l), w)) || ''; }
+        else return null;
+      }
+      return {s, i, rank, line};
+    })
+    .filter(Boolean).sort((a,b) => a.rank - b.rank || a.i - b.i);
+
+  $('list').replaceChildren(...shown.map(({s,i,line}) => {
+    const info = el('span', {}, el('b', {textContent:s.title}));
+    const sub = [s.singer, s.album].filter(Boolean).join(', ');
+    if (sub) info.append(el('small', {textContent:sub}));
+    if (line) info.append(el('em', {textContent:line}));
+    return el('li', {}, el('a', {href:'#song-' + s.id, onclick:() => { listScroll = scrollY; cameFromList = true; }}, starIcon(i), info));
+  }));
+  $('empty').hidden = shown.length > 0;
+  $('empty').textContent = songs.length ? 'ഈ തിരച്ചിലിൽ പാട്ടൊന്നും കിട്ടിയില്ല. പേരിന്റെ ഒരു ഭാഗം മാത്രം ടൈപ്പ് ചെയ്തു നോക്കൂ.' : 'പാട്ടുകൾ ഉടൻ ചേർക്കും.';
+  $('status').textContent = (note ? note + ' ' : '') + shown.length + ' പാട്ടുകൾ';
+}
+
+/* ---------- song page ---------- */
+function showSong(s){
+  const view = $('view');
+  view.replaceChildren(el('h2', {textContent:s.title, tabIndex:-1, id:'songTitle'}));
+  if (s.singer) view.append(el('p', {className:'meta', textContent:'ആലാപനം: ' + s.singer}));
+  if (s.album) view.append(el('p', {className:'meta', textContent:'ആൽബം: ' + s.album}));
+
+  const link = location.href.split('#')[0] + '#song-' + s.id;
+  const actions = el('div', {className:'actions'});
+  if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം'}));
+  actions.append(el('a', {className:'btn wa', target:'_blank', rel:'noopener', textContent:'WhatsApp-ൽ പങ്കിടുക',
+    href:'https://wa.me/?text=' + encodeURIComponent(`🎄 ${s.title}${s.singer ? '\n' + s.singer : ''}\n${link}`)}));
+  if (s.lyrics && s.images.length) actions.append(el('button', {type:'button', className:'btn', textContent:'ഒറിജിനൽ കാണുക', onclick:() => openViewer(s)}));
+  view.append(actions);
+
+  if (s.lyrics){
+    view.append(el('div', {className:'size'},
+      el('button', {type:'button', className:'btn', textContent:'അ−', ariaLabel:'അക്ഷരം ചെറുതാക്കുക (smaller text)', onclick:() => resize(-.15)}),
+      el('button', {type:'button', className:'btn', textContent:'അ+', ariaLabel:'അക്ഷരം വലുതാക്കുക (larger text)', onclick:() => resize(.15)})),
+      el('div', {className:'lyrics', textContent:s.lyrics}));
+  } else if (s.images.length){
+    s.images.forEach((src, i) => {
+      const img = el('img', {src, alt:`${s.title} — വരികൾ, പേജ് ${i+1}. വലുതാക്കാൻ തൊടുക`, className:'scan', loading:'lazy', tabIndex:0});
+      img.onclick = () => openViewer(s);
+      img.onkeydown = e => { if (e.key === 'Enter') openViewer(s); };
+      view.append(img);
+    });
+  } else view.append(el('p', {textContent:'ഈ പാട്ടിന്റെ വരികൾ ഇവിടെ ചേർത്തിട്ടില്ല.'}));
+
+  const at = songs.indexOf(s);
+  const step = (other, text) => other ? el('a', {className:'btn', href:'#song-' + other.id, textContent:text}) : el('span');
+  $('turn').replaceChildren(step(songs[at-1], '‹ മുമ്പത്തെ പാട്ട്'), step(songs[at+1], 'അടുത്ത പാട്ട് ›'));
+}
+
+function resize(by){
+  const now = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--lyric'));
+  const next = Math.min(2.4, Math.max(.9, now + by));
+  document.documentElement.style.setProperty('--lyric', next + 'rem');
+  store.set('carol-size', next);
+}
+
+/* ---------- original page viewer ---------- */
+let zoom = 1;
+const setZoom = z => { zoom = Math.min(4, Math.max(1, z)); for (const i of $('pages').children) i.style.width = zoom * 100 + '%'; };
+function openViewer(s){
+  $('pages').replaceChildren(...s.images.map((src,i) => el('img', {src, alt:`${s.title}, പേജ് ${i+1}`})));
+  setZoom(1);
+  $('viewer').showModal();
+}
+$('zoomIn').onclick = () => setZoom(zoom + .5);
+$('zoomOut').onclick = () => setZoom(zoom - .5);
+$('close').onclick = () => $('viewer').close();
+
+/* ---------- navigation (#song-id links) ---------- */
+function route(){
+  const id = location.hash.startsWith('#song-') ? location.hash.slice(6) : '';
+  const s = songs.find(x => x.id === id);
+  if ($('viewer').open) $('viewer').close();
+  document.body.classList.toggle('reading', !!s);
+  $('home').hidden = !!s;
+  $('song').hidden = !s;
+  document.title = s ? s.title + ' — ' + CONFIG.siteName : CONFIG.siteName;
+  if (s){ showSong(s); scrollTo(0,0); $('songTitle').focus({preventScroll:true}); }
+  else scrollTo(0, listScroll);
+}
+addEventListener('hashchange', route);
+$('back').onclick = e => { if (cameFromList){ e.preventDefault(); cameFromList = false; history.back(); } };
+
+/* ---------- hanging paper stars ---------- */
+(function(){
+  const stars = [[34,34,17,'#e8455c'],[92,62,13,'#f6bc45'],[152,28,11,'#fffdf7'],[208,40,10,'#37a57a'],[268,66,15,'#f6bc45'],[328,36,18,'#e8455c']];
+  $('stars').innerHTML = stars.map(([x,len,r,c]) => {
+    const pt = (k, rad) => { const a = -Math.PI/2 + k*Math.PI/5; return [x + rad*Math.cos(a), len + r + rad*Math.sin(a)].map(v => v.toFixed(1)).join(','); };
+    const outline = Array.from({length:10}, (_,k) => pt(k, k%2 ? r*.5 : r*1.2)).join(' ');
+    const ribs = Array.from({length:5}, (_,k) => `M${x},${len+r}L${pt(k*2, r*1.2)}`).join('');
+    return `<g class="hang"><path d="M${x} 0V${len-r*.2}" stroke="#aab0d8" stroke-width=".8"/>
+      <circle cx="${x}" cy="${len+r}" r="${r*1.9}" fill="${c}" opacity=".13"/>
+      <polygon points="${outline}" fill="${c}"/><path d="${ribs}" stroke="#121a3f" stroke-width=".8" opacity=".35"/>
+      <circle cx="${x}" cy="${len+r}" r="${r*.28}" fill="#fff6d5"/></g>`;
+  }).join('');
+})();
+
+$('siteName').textContent = CONFIG.siteName;
+$('tagline').textContent = CONFIG.tagline;
+$('footer').textContent = CONFIG.footer;
+const savedSize = parseFloat(store.get('carol-size'));
+if (savedSize) document.documentElement.style.setProperty('--lyric', savedSize + 'rem');
+$('q').oninput = $('singer').onchange = $('album').onchange = () => render();
+load();
+</script>
+</body>
+</html>
