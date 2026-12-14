@@ -114,7 +114,7 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
   <div class="pages" id="pages"></div>
 </dialog>
 
-<footer id="footer"></footer>
+<footer><span id="footer"></span><p id="visits" hidden></p></footer>
 
 <script>
 /* ============ SETTINGS — edit only this block ============ */
@@ -124,7 +124,8 @@ const CONFIG = {
   footer: 'സമാധാനത്തിന്റെ ക്രിസ്മസ് ആശംസകൾ',
   // Paste your Google Sheet "Publish to web → CSV" link between the quotes.
   // While this is empty, the sample songs below are shown.
-  sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTvzPqyjteQ7nG279Wt7t6qbUoPd7C-s3_uhaITEvDzYVlARl__J7lv_YK1_kFUJvAY2uxO8tyNakIY/pub?gid=0&single=true&output=csv'
+  sheetCsvUrl: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTvzPqyjteQ7nG279Wt7t6qbUoPd7C-s3_uhaITEvDzYVlARl__J7lv_YK1_kFUJvAY2uxO8tyNakIY/pub?gid=0&single=true&output=csv',
+  counterUrl: 'https://script.google.com/macros/s/AKfycbx-boJ3-7SKtqfskdbCYN7jX8aac7h5mnXlIgoAWrZtNmo2tJpOQhUSUk90rtH0dNfD/exec'
 };
 /* ========================================================= */
 
@@ -375,6 +376,20 @@ $('back').onclick = e => { if (cameFromList){ e.preventDefault(); cameFromList =
 $('siteName').textContent = CONFIG.siteName;
 $('tagline').textContent = CONFIG.tagline;
 $('footer').textContent = CONFIG.footer;
+
+/* visitor count: each phone or computer is counted once a day (India time) */
+(async () => {
+  const today = new Date().toLocaleDateString('en-CA', {timeZone:'Asia/Kolkata'});
+  const first = store.get('carol-visit') !== today;
+  try {
+    const res = await fetch(CONFIG.counterUrl + (first ? '?add=1' : ''));
+    const {count} = await res.json();
+    if (!Number.isFinite(count)) return;
+    if (first) store.set('carol-visit', today);
+    $('visits').textContent = 'സന്ദർശനങ്ങൾ: ' + count.toLocaleString('en-IN');
+    $('visits').hidden = false;
+  } catch (err) { console.error(err); }
+})();
 const savedSize = parseFloat(store.get('carol-size'));
 if (savedSize) document.documentElement.style.setProperty('--lyric', savedSize + 'rem');
 $('q').oninput = () => render();
