@@ -76,6 +76,11 @@ dialog::backdrop{background:#000c;overflow:hidden;overscroll-behavior:contain}
 .pages img{display:block;width:100%;height:auto;margin-bottom:8px}
 body.reading .stars,body.reading .front,body.reading header p{display:none}
 body.reading header{padding-bottom:6px}
+.offline{display:inline-flex;align-items:center;gap:10px;margin:14px 14px 0;padding:8px 16px;border:1px solid #48558f;border-radius:30px;color:var(--paper);font-size:.95rem;text-align:left;cursor:pointer}
+.offline[hidden],body.reading .offline{display:none}
+.offline input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;margin:0;border-radius:13px;background:#5a679f radial-gradient(circle,#fff 9px,transparent 10px) left center/26px 26px no-repeat;cursor:pointer;transition:background-position .15s}
+.offline input:checked{background-color:#1f8a52;background-position:right center}
+.offline input:disabled{opacity:.6}
 body.reading header h1{font-size:1.1rem;padding-top:8px}
 footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
 #members{color:var(--paper);font-weight:700;line-height:1.7;max-width:34rem;margin:12px auto 0}
@@ -88,6 +93,7 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
   <img class="front" src="images/1000817291.png" alt="സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി എടക്കാട്ടുവയൽ" width="1032" height="564">
   <h1 id="siteName"></h1>
   <p id="tagline"></p>
+  <label class="offline" id="offline" hidden><input type="checkbox" role="switch" id="offlineSwitch"><span id="offlineText" aria-live="polite">Save for offline use (about 3 MB)</span></label>
 </header>
 
 <main class="wrap">
@@ -233,6 +239,7 @@ async function load(){
     const fresh = prepare(parseCsv(text));
     store.set('carol-csv', text);
     use(fresh);
+    refreshOffline();
   } catch (err) {
     console.error(err);
     const msg = songs.length ? 'പുതിയ പാട്ടുകൾ എടുക്കാനായില്ല. പഴയ ലിസ്റ്റ് കാണിക്കുന്നു.' : 'പാട്ടുകൾ എടുക്കാനായില്ല. ഇന്റർനെറ്റ് പരിശോധിച്ച് പേജ് വീണ്ടും തുറക്കുക.';
@@ -404,6 +411,91 @@ $('byNumber').onchange = $('byName').onchange = e => {
   listScroll = scrollY; cameFromList = true;
   location.hash = 'song-' + id;
 };
+/* ---------- offline use: a switch that keeps the page, pictures and fonts on this phone ---------- */
+const OFFLINE = 'carol-offline-v1';
+const offlineBox = $('offlineSwitch'), offlineText = $('offlineText');
+const offlineOff = 'Save for offline use (about 3 MB)';
+let saving = false;
+
+function savedLabel(){
+  const when = Number(store.get('carol-offline'));
+  return '✓ Saved for offline · ' + new Date(when).toLocaleString('en-IN', {day:'numeric', month:'short', hour:'numeric', minute:'2-digit'});
+}
+
+async function keep(cache, url, renew){
+  if (!renew && await cache.match(url, {ignoreVary:true})) return;
+  let res = await fetch(url, renew ? {cache:'no-cache'} : {}).catch(() => null);
+  // a picture from another site may only be readable this way
+  if (!res && new URL(url).origin !== location.origin) res = await fetch(url, {mode:'no-cors'});
+  if (!res || !(res.ok || res.type === 'opaque')) throw new Error('not saved: ' + url);
+  await cache.put(url, res);
+}
+
+async function saveOffline(showProgress){
+  const full = u => new URL(u, location.href).href;
+  await navigator.serviceWorker.register('sw.js');
+  const cache = await caches.open(OFFLINE);
+  await keep(cache, full('./'), true);
+  const css = document.querySelector('link[rel="stylesheet"][href*="/css2"]').href;
+  await keep(cache, css, true);
+  const styles = await (await cache.match(css, {ignoreVary:true})).text();
+  const fonts = [...styles.matchAll(/url\((https?:[^)]+)\)/g)].map(m => m[1]);
+  const files = [...new Set([document.querySelector('.front').getAttribute('src'), ...songs.flatMap(s => s.images), ...fonts].map(full))];
+  let done = 0, failed = 0;
+  for (const url of files){
+    try { await keep(cache, url); } catch (err) { console.error(err); failed++; }
+    done++;
+    if (showProgress) offlineText.textContent = `Saving ${done} of ${files.length}…`;
+  }
+  return failed;
+}
+
+async function turnOn(){
+  saving = true; offlineBox.disabled = true; offlineText.textContent = 'Saving…';
+  try {
+    if (!songs.length || !store.get('carol-csv')) throw new Error('songs are not loaded');
+    const failed = await saveOffline(true);
+    if (failed) offlineText.textContent = `${failed} file(s) not saved. Switch off and on again with a better signal.`;
+    else { store.set('carol-offline', Date.now()); offlineText.textContent = savedLabel(); }
+  } catch (err) {
+    console.error(err);
+    offlineBox.checked = false;
+    offlineText.textContent = 'Could not save. Check the internet and try again.';
+  }
+  saving = false; offlineBox.disabled = false;
+}
+
+async function turnOff(){
+  offlineBox.disabled = true;
+  store.set('carol-offline', '');
+  await caches.delete(OFFLINE);
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (reg) await reg.unregister();
+  offlineText.textContent = offlineOff;
+  offlineBox.disabled = false;
+}
+
+/* runs after a fresh song list arrives, so a saved copy stays up to date */
+async function refreshOffline(){
+  if (saving || !offlineBox.checked || $('offline').hidden) return;
+  saving = true;
+  try {
+    if (!await saveOffline(false)){ store.set('carol-offline', Date.now()); offlineText.textContent = savedLabel(); }
+  } catch (err) { console.error(err); }
+  saving = false;
+}
+
+if ('serviceWorker' in navigator && 'caches' in window){
+  $('offline').hidden = false;
+  if (Number(store.get('carol-offline'))){
+    offlineBox.checked = true;
+    offlineText.textContent = savedLabel();
+    // the phone may have cleared the saved copy
+    caches.has(OFFLINE).then(there => { if (!there){ offlineBox.checked = false; store.set('carol-offline', ''); offlineText.textContent = offlineOff; } });
+  }
+  offlineBox.onchange = () => offlineBox.checked ? turnOn() : turnOff();
+}
+
 load();
 </script>
 </body>
