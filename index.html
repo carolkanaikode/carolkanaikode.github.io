@@ -76,6 +76,7 @@ dialog::backdrop{background:#000c;overflow:hidden;overscroll-behavior:contain}
 .pages img{display:block;width:100%;height:auto;margin-bottom:8px}
 body.reading .stars,body.reading .front,body.reading header p{display:none}
 body.reading header{padding-bottom:6px}
+#viewerNo{margin-right:auto;align-self:center;color:var(--gold);font-size:1.6rem;white-space:nowrap}
 .offline{display:inline-flex;align-items:center;gap:10px;margin:14px 14px 0;padding:8px 16px;border:1px solid #48558f;border-radius:30px;color:var(--paper);font-size:.95rem;text-align:left;cursor:pointer}
 .offline[hidden],body.reading .offline{display:none}
 .offline input{appearance:none;-webkit-appearance:none;flex:none;width:44px;height:26px;margin:0;border-radius:13px;background:#5a679f radial-gradient(circle,#fff 9px,transparent 10px) left center/26px 26px no-repeat;cursor:pointer;transition:background-position .15s}
@@ -116,6 +117,7 @@ footer{text-align:center;color:#aab0d8;font-size:.9rem;padding:26px 14px}
 
 <dialog id="viewer" aria-label="Lyrics Photo" closedby="any">
   <div class="bar">
+    <strong id="viewerNo"></strong>
     <button type="button" class="btn" id="zoomOut" aria-label="ചെറുതാക്കുക (zoom out)">−</button>
     <button type="button" class="btn" id="zoomIn" aria-label="വലുതാക്കുക (zoom in)">+</button>
     <button type="button" class="btn yt" id="close">അടയ്ക്കുക</button>
@@ -348,6 +350,7 @@ let zoom = 1;
 const setZoom = z => { zoom = Math.min(4, Math.max(1, z)); for (const i of $('pages').children) i.style.width = zoom * 100 + '%'; };
 function openViewer(s){
   $('pages').replaceChildren(...s.images.map((src,i) => el('img', {src, alt:`${s.title}, പേജ് ${i+1}`})));
+  $('viewerNo').textContent = 'No-' + (Number(NUMBER.exec(s.title)?.[1]) || songs.indexOf(s) + 1);
   setZoom(1);
   $('viewer').showModal();
 }
