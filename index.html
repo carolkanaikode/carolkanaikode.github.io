@@ -60,6 +60,13 @@ article h2{font-size:1.5rem;color:var(--red)}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:22px;padding:6px 18px;text-decoration:none;font-weight:700;background:#ece7d8;color:var(--ink)}
 .btn.wa{background:var(--green);color:#fff}
 .btn.yt{background:var(--red);color:#fff}
+.btn.play{background:var(--gold);color:var(--ink)}
+#view{overflow:visible}
+.player{position:sticky;top:0;z-index:2;margin:0 -16px 12px;background:#000}
+.player button{display:flex;width:100%;border-radius:0;background:var(--night2);color:#fff}
+.player iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
+.player p{color:#fff;text-align:center;padding:18px 12px}
+@media (max-height:520px){.player{position:static}}
 .size{display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
 .lyrics{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--lyric);line-height:1.95;margin-top:8px}
 .scan{display:block;width:100%;height:auto;margin-top:12px;border:1px solid var(--line);border-radius:8px;cursor:zoom-in}
@@ -225,6 +232,12 @@ function youtubeUrl(u){
   try { const x = new URL((u || '').trim()); return /^https?:$/.test(x.protocol) && /(^|\.)(youtube\.com|youtu\.be)$/.test(x.hostname) ? x.href : ''; }
   catch { return ''; }
 }
+function videoId(u){
+  if (!u) return '';
+  const x = new URL(u), part = x.pathname.split('/');
+  const id = /youtu\.be$/.test(x.hostname) ? part[1] : x.searchParams.get('v') || (/^(shorts|live|embed)$/.test(part[1]) ? part[2] : '');
+  return /^[\w-]{11}$/.test(id || '') ? id : '';
+}
 function imageUrl(u){
   u = u.trim();
   return /^(https:\/\/|data:image\/)/.test(u) || (u && !/^[a-z]+:/i.test(u)) ? u : '';
@@ -304,6 +317,28 @@ function render(note){
   $('status').textContent = (note ? note + ' ' : '') + shown.length + ' പാട്ടുകൾ';
 }
 
+/* ---------- video player on the song page ---------- */
+function stopVideo(){
+  const box = $('view').querySelector('.player');
+  if (!box) return;
+  box.remove();
+  const play = $('view').querySelector('.btn.play');
+  if (play) play.hidden = false;
+}
+function playVideo(s, id){
+  stopVideo();
+  const box = el('div', {className:'player'},
+    el('button', {type:'button', className:'btn', textContent:'✕ Close video', onclick:stopVideo}));
+  box.dataset.key = s.id + ' ' + id;
+  if (navigator.onLine){
+    const frame = el('iframe', {title:s.title + ' — video', allow:'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'});
+    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
+    box.append(frame);
+  } else box.append(el('p', {textContent:'No internet. The video needs an internet connection.'}));
+  $('view').querySelector('.btn.play').hidden = true;
+  $('view').querySelector('.actions').after(box);
+}
+
 /* ---------- song page ---------- */
 function showSong(s){
   const view = $('view');
@@ -313,7 +348,9 @@ function showSong(s){
 
   const link = location.href.split('#')[0] + '#song-' + s.id;
   const actions = el('div', {className:'actions'});
-  if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം'}));
+  const vid = videoId(s.youtube);
+  if (vid) actions.append(el('button', {type:'button', className:'btn play', textContent:'▶ Play here', onclick:() => playVideo(s, vid)}));
+  if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം', onclick:stopVideo}));
   actions.append(el('a', {className:'btn wa', target:'_blank', rel:'noopener', textContent:'WhatsApp-ൽ പങ്കിടുക',
     href:'https://wa.me/?text=' + encodeURIComponent(`🎄 ${s.title}${s.singer ? '\n' + s.singer : ''}\n${link}`)}));
   if (s.lyrics && s.images.length) actions.append(el('button', {type:'button', className:'btn', textContent:'View Lyrics Photo', onclick:() => openViewer(s)}));
@@ -362,6 +399,9 @@ $('close').onclick = () => $('viewer').close();
 function route(){
   const id = location.hash.startsWith('#song-') ? location.hash.slice(6) : '';
   const s = songs.find(x => x.id === id);
+  // The sheet refresh calls route() again: leave a playing video of the same song alone.
+  if (s && !$('song').hidden && $('view').querySelector('.player')?.dataset.key === s.id + ' ' + videoId(s.youtube)) return;
+  stopVideo();
   if ($('viewer').open) $('viewer').close();
   document.body.classList.toggle('reading', !!s);
   $('home').hidden = !!s;
