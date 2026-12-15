@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി എടക്കാട്ടുവയൽ – ക്രിസ്തുമസ് കരോൾ ഗാനങ്ങൾ</title>
-<meta name="claude:search" content="A Malayalam Christmas carol songbook. Visitors search songs in Malayalam or Manglish, read lyrics, view the original sheet image, open the YouTube video and share on WhatsApp. Night-sky design with hanging paper stars.">
+<meta name="claude:search" content="A Malayalam Christmas carol songbook. Visitors search songs in Malayalam or Manglish, read lyrics, view the original sheet image, watch or open the YouTube video. Night-sky design with hanging paper stars.">
 <meta name="description" content="സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി എടക്കാട്ടുവയൽ – ക്രിസ്തുമസ് കരോൾ ഗാനങ്ങൾ">
 <meta property="og:title" content="സെൻറ്. മേരീസ് ഓർത്തഡോക്സ്‌ സുറിയാനി പള്ളി എടക്കാട്ടുവയൽ">
 <meta property="og:image" content="https://carolkanaikode.github.io/images/1000817291.png">
@@ -58,14 +58,11 @@ article h2{font-size:1.5rem;color:var(--red)}
 .meta{color:var(--muted)}
 .actions{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
 .btn{display:inline-flex;align-items:center;justify-content:center;border:0;border-radius:22px;padding:6px 18px;text-decoration:none;font-weight:700;background:#ece7d8;color:var(--ink)}
-.btn.wa{background:var(--green);color:#fff}
 .btn.yt{background:var(--red);color:#fff}
-.btn.play{background:var(--gold);color:var(--ink)}
 #view{overflow:visible}
 .player{position:sticky;top:0;z-index:2;margin:0 -16px 12px;background:#000}
 .player button{display:flex;width:100%;border-radius:0;background:var(--night2);color:#fff}
 .player iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
-.player p{color:#fff;text-align:center;padding:18px 12px}
 @media (max-height:520px){.player{position:static}}
 .size{display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
 .lyrics{white-space:pre-wrap;overflow-wrap:anywhere;font-size:var(--lyric);line-height:1.95;margin-top:8px}
@@ -317,26 +314,18 @@ function render(note){
   $('status').textContent = (note ? note + ' ' : '') + shown.length + ' പാട്ടുകൾ';
 }
 
-/* ---------- video player on the song page ---------- */
-function stopVideo(){
-  const box = $('view').querySelector('.player');
-  if (!box) return;
-  box.remove();
-  const play = $('view').querySelector('.btn.play');
-  if (play) play.hidden = false;
+/* ---------- video screen on the song page ---------- */
+function stopVideo(){ $('view').querySelector('.player')?.remove(); }
+function videoBox(s, id){
+  const frame = el('iframe', {title:s.title + ' — video', allow:'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'});
+  frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?playsinline=1&rel=0';
+  return el('div', {className:'player'},
+    el('button', {type:'button', className:'btn', textContent:'✕ Close video', onclick:stopVideo}), frame);
 }
-function playVideo(s, id){
-  stopVideo();
-  const box = el('div', {className:'player'},
-    el('button', {type:'button', className:'btn', textContent:'✕ Close video', onclick:stopVideo}));
-  box.dataset.key = s.id + ' ' + id;
-  if (navigator.onLine){
-    const frame = el('iframe', {title:s.title + ' — video', allow:'autoplay; encrypted-media; picture-in-picture; fullscreen', allowFullscreen:true, referrerPolicy:'strict-origin-when-cross-origin'});
-    frame.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
-    box.append(frame);
-  } else box.append(el('p', {textContent:'No internet. The video needs an internet connection.'}));
-  $('view').querySelector('.btn.play').hidden = true;
-  $('view').querySelector('.actions').after(box);
+// Changes only when something shown on this song page changes.
+function pageKey(s){
+  const at = songs.indexOf(s);
+  return JSON.stringify([s.id, s.title, s.singer, s.album, s.youtube, s.lyrics, s.images, songs[at-1]?.id, songs[at+1]?.id]);
 }
 
 /* ---------- song page ---------- */
@@ -346,15 +335,13 @@ function showSong(s){
   if (s.singer) view.append(el('p', {className:'meta', textContent:'ആലാപനം: ' + s.singer}));
   if (s.album) view.append(el('p', {className:'meta', textContent:'ആൽബം: ' + s.album}));
 
-  const link = location.href.split('#')[0] + '#song-' + s.id;
   const actions = el('div', {className:'actions'});
   const vid = videoId(s.youtube);
-  if (vid) actions.append(el('button', {type:'button', className:'btn play', textContent:'▶ Play here', onclick:() => playVideo(s, vid)}));
-  if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം', onclick:stopVideo}));
-  actions.append(el('a', {className:'btn wa', target:'_blank', rel:'noopener', textContent:'WhatsApp-ൽ പങ്കിടുക',
-    href:'https://wa.me/?text=' + encodeURIComponent(`🎄 ${s.title}${s.singer ? '\n' + s.singer : ''}\n${link}`)}));
+  if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം', onclick:() => { const f = $('view').querySelector('.player iframe'); if (f) f.src = f.src; }}));
   if (s.lyrics && s.images.length) actions.append(el('button', {type:'button', className:'btn', textContent:'View Lyrics Photo', onclick:() => openViewer(s)}));
   view.append(actions);
+  if (vid && navigator.onLine) view.append(videoBox(s, vid));
+  view.dataset.key = pageKey(s);
 
   if (s.lyrics){
     view.append(el('div', {className:'size'},
@@ -399,8 +386,8 @@ $('close').onclick = () => $('viewer').close();
 function route(){
   const id = location.hash.startsWith('#song-') ? location.hash.slice(6) : '';
   const s = songs.find(x => x.id === id);
-  // The sheet refresh calls route() again: leave a playing video of the same song alone.
-  if (s && !$('song').hidden && $('view').querySelector('.player')?.dataset.key === s.id + ' ' + videoId(s.youtube)) return;
+  // The sheet refresh calls route() again: don't reload the video if nothing on the page changed.
+  if (s && !$('song').hidden && $('view').dataset.key === pageKey(s)) return;
   stopVideo();
   if ($('viewer').open) $('viewer').close();
   document.body.classList.toggle('reading', !!s);
