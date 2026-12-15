@@ -253,10 +253,10 @@ function prepare(rows){
     let id = base, n = 2; while (used.has(id)) id = base + '-' + n++;
     used.add(id);
     const s = {id, title:r.title, manglish:r.manglish || '', singer:r.singer || '', album:r.album || '', lyrics:r.lyrics || '',
-      youtube: youtubeUrl(r.youtube), images:(r.image || '').split('|').map(imageUrl).filter(Boolean)};
+      mgLyrics:(r.manglish_lyrics || '').replace(/\r\n?/g,'\n'), youtube: youtubeUrl(r.youtube), images:(r.image || '').split('|').map(imageUrl).filter(Boolean)};
     s.kTitle = keys(r.title + ' ' + (r.manglish || ''));
     s.kInfo = keys(s.singer + ' ' + s.album);
-    s.kLyrics = keys(s.lyrics);
+    s.kLyrics = keys(s.lyrics + ' ' + s.mgLyrics);
     return s;
   });
 }
@@ -360,7 +360,7 @@ function videoBox(s, id){
 // Changes only when something shown on this song page changes.
 function pageKey(s){
   const at = songs.indexOf(s);
-  return JSON.stringify([s.id, s.title, s.singer, s.album, s.youtube, s.lyrics, s.images, songs[at-1]?.id, songs[at+1]?.id]);
+  return JSON.stringify([s.id, s.title, s.singer, s.album, s.youtube, s.lyrics, s.mgLyrics, s.images, songs[at-1]?.id, songs[at+1]?.id]);
 }
 
 /* ---------- song page ---------- */
@@ -382,35 +382,46 @@ function showSong(s){
   const mgNote = el('p', {className:'mgnote', hidden:true});
   view.append(mgNote);
 
+  const sizeRow = () => el('div', {className:'size'},
+    el('button', {type:'button', className:'btn', innerHTML:zoomIcon('M7.5 10.5h6'), title:'Zoom out', ariaLabel:'അക്ഷരം ചെറുതാക്കുക (smaller text)', onclick:() => resize(-.15)}),
+    el('button', {type:'button', className:'btn', innerHTML:zoomIcon('M7.5 10.5h6M10.5 7.5v6'), title:'Zoom in', ariaLabel:'അക്ഷരം വലുതാക്കുക (larger text)', onclick:() => resize(.15)}));
+  const hasMg = !!(s.lyrics || s.mgLyrics);
   if (s.lyrics){
-    view.append(el('div', {className:'size'},
-      el('button', {type:'button', className:'btn', innerHTML:zoomIcon('M7.5 10.5h6'), title:'Zoom out', ariaLabel:'അക്ഷരം ചെറുതാക്കുക (smaller text)', onclick:() => resize(-.15)}),
-      el('button', {type:'button', className:'btn', innerHTML:zoomIcon('M7.5 10.5h6M10.5 7.5v6'), title:'Zoom in', ariaLabel:'അക്ഷരം വലുതാക്കുക (larger text)', onclick:() => resize(.15)})),
-      el('div', {className:'lyrics', textContent:s.lyrics}));
-  } else if (s.images.length){
-    s.images.forEach((src, i) => {
-      const img = el('img', {src, alt:`${s.title} — വരികൾ, പേജ് ${i+1}. വലുതാക്കാൻ തൊടുക`, className:'scan', loading:'lazy', tabIndex:0});
-      img.onclick = () => openViewer(s);
-      img.onkeydown = e => { if (e.key === 'Enter') openViewer(s); };
-      view.append(img);
-    });
-  } else view.append(el('p', {textContent:'ഈ പാട്ടിന്റെ വരികൾ ഇവിടെ ചേർത്തിട്ടില്ല.'}));
+    view.append(sizeRow(), el('div', {className:'lyrics', textContent:s.lyrics}));
+  } else {
+    // No Malayalam text: the Manglish typed by the admin (if any) is shown in its place when the button is on.
+    if (s.mgLyrics) view.append(el('div', {className:'mgonly', hidden:true}, sizeRow(), el('div', {className:'lyrics', lang:'en', textContent:s.mgLyrics})));
+    if (s.images.length){
+      s.images.forEach((src, i) => {
+        const img = el('img', {src, alt:`${s.title} — വരികൾ, പേജ് ${i+1}. വലുതാക്കാൻ തൊടുക`, className:'scan', loading:'lazy', tabIndex:0});
+        img.onclick = () => openViewer(s);
+        img.onkeydown = e => { if (e.key === 'Enter') openViewer(s); };
+        view.append(img);
+      });
+    } else view.append(el('p', {className:'nolyrics', textContent:'ഈ പാട്ടിന്റെ വരികൾ ഇവിടെ ചേർത്തിട്ടില്ല.'}));
+  }
 
   const paintManglish = on => {
     mg.textContent = on ? 'Malayalam Lyrics' : 'Manglish Lyrics';
     mg.setAttribute('aria-pressed', on);
-    const box = view.querySelector('.lyrics');
-    if (box){ box.textContent = on ? toManglish(s.lyrics) : s.lyrics; box.lang = on ? 'en' : 'ml'; }
-    mgNote.textContent = !s.lyrics ? 'Typed lyrics are not added for this song yet, so Manglish is not available. Please read the lyrics photo below.'
-      : 'Manglish is made automatically from the Malayalam lyrics. Some spellings may differ.';
-    mgNote.hidden = !on;
+    if (s.lyrics){
+      const box = view.querySelector('.lyrics');
+      box.textContent = on ? (s.mgLyrics || toManglish(s.lyrics)) : s.lyrics; box.lang = on ? 'en' : 'ml';
+    } else {
+      const only = view.querySelector('.mgonly');
+      if (only) only.hidden = !on;
+      if (hasMg) view.querySelectorAll('.scan, .nolyrics').forEach(e => e.hidden = on);
+    }
+    mgNote.textContent = !hasMg ? 'Manglish is not added for this song yet.' + (s.images.length ? ' Please read the lyrics photo below.' : '')
+      : s.mgLyrics ? '' : 'Manglish is made automatically from the Malayalam lyrics. Some spellings may differ.';
+    mgNote.hidden = !on || !mgNote.textContent;
   };
   mg.onclick = () => {
     const on = mg.getAttribute('aria-pressed') !== 'true';
-    if (s.lyrics) store.set('carol-manglish', on ? '1' : '0');
+    if (hasMg) store.set('carol-manglish', on ? '1' : '0');
     paintManglish(on);
   };
-  paintManglish(!!s.lyrics && store.get('carol-manglish') === '1');
+  paintManglish(hasMg && store.get('carol-manglish') === '1');
 
   const at = songs.indexOf(s);
   const step = (other, text) => other ? el('a', {className:'btn', href:'#song-' + other.id, textContent:text}) : el('span');
