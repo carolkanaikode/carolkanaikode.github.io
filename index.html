@@ -62,6 +62,8 @@ article h2{font-size:1.5rem;color:var(--red)}
 #view{overflow:visible}
 .player{position:sticky;top:0;z-index:2;margin:0 -16px 12px;background:#000}
 .player button{display:flex;width:100%;border-radius:0;background:var(--night2);color:#fff}
+.btn.mg[aria-pressed=true]{background:var(--gold)}
+.mgnote{color:var(--muted);font-size:.9rem;margin-top:10px}
 .player iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0}
 @media (max-height:520px){.player{position:static}}
 .size{display:flex;gap:8px;justify-content:flex-end;border-top:1px solid var(--line);padding-top:10px}
@@ -189,6 +191,39 @@ const fold = s => s.replace(/christ/g,'krist').replace(/stm/g,'sm').replace(/x/g
   .replace(/[^a-z0-9ഀ-ൿ]+/g,'').replace(/([a-z])\1+/g,'$1');
 const keys = s => { const ml = cleanMl(s); return [ml.replace(/\s+/g,''), fold(toLatin(ml))]; };
 const has = (hay, [ml, lat]) => (ml && hay[0].includes(ml)) || (lat && hay[1].includes(lat));
+
+/* ---------- Manglish lyrics (made automatically, for reading) ---------- */
+const MG_WORDS = {'ക്രിസ്മസ്':'Christmas','ക്രിസ്തുമസ്':'Christmas','ഹാപ്പി':'Happy','ഹല്ലേലൂയ്യ':'Hallelujah','ഇമ്മാനുവേൽ':'Immanuel'};
+const MG_CONS = {ക:'k',ഖ:'kh',ഗ:'g',ഘ:'gh',ങ:'ng',ച:'ch',ഛ:'chh',ജ:'j',ഝ:'jh',ഞ:'nj',ട:'t',ഠ:'t',ഡ:'d',ഢ:'dh',ണ:'n',ത:'th',ഥ:'th',ദ:'d',ധ:'dh',ന:'n',പ:'p',ഫ:'f',ബ:'b',ഭ:'bh',മ:'m',യ:'y',ര:'r',റ:'r',ല:'l',ള:'l',ഴ:'zh',വ:'v',ശ:'sh',ഷ:'sh',സ:'s',ഹ:'h'};
+const MG_CLUSTER = {'ഞ്ച':'nch','ഞ്ഞ':'nj','ഞ്ജ':'nj','ണ്ട':'nd','ണ്ഡ':'nd','ണ്ണ':'nn','ന്റ':'nt','റ്റ':'tt','ന്ത':'nth','ന്ദ':'nd','ന്ധ':'ndh','ങ്ക':'nk','ങ്ങ':'ng','ക്ഷ':'ksh'};
+const MG_SIGN = {'ാ':'aa','ി':'i','ീ':'ee','ു':'u','ൂ':'oo','ൃ':'ru','െ':'e','േ':'e','ൈ':'ai','ൊ':'o','ോ':'o','ൌ':'au','ൗ':'au'};
+const MG_VOWEL = {അ:'a',ആ:'aa',ഇ:'i',ഈ:'ee',ഉ:'u',ഊ:'oo',ഋ:'ru',എ:'e',ഏ:'e',ഐ:'ai',ഒ:'o',ഓ:'o',ഔ:'au'};
+const MG_OTHER = {'ൺ':'n','ൻ':'n','ർ':'r','ൽ':'l','ൾ':'l','ൿ':'k','ം':'m','ഃ':'h'};
+function manglishWord(w){
+  if (MG_WORDS[w]) return MG_WORDS[w];
+  let out = '';
+  for (let i = 0; i < w.length;){
+    const c = w[i];
+    if (c in MG_CONS){
+      const tri = w.slice(i, i + 3), group = tri in MG_CLUSTER;
+      let lat = group ? MG_CLUSTER[tri] : MG_CONS[c];
+      i += group ? 3 : 1;
+      const next = w[i];
+      if (c === 'ട' && !group && next !== '്' && /[aeiou]$/.test(out)) lat = 'd';
+      if (next === '്'){ i++; out += lat + (i >= w.length ? 'u' : ''); }
+      else if (next in MG_SIGN){ out += lat + MG_SIGN[next]; i++; }
+      else out += lat + 'a';
+    } else {
+      out += c === 'ം' && 'കഖഗഘ'.includes(w[i+1] || '-') ? 'n' : MG_VOWEL[c] ?? MG_SIGN[c] ?? MG_OTHER[c] ?? '';
+      i++;
+    }
+  }
+  return out;
+}
+function toManglish(text){
+  return cleanMl(text).replace(/[ഀ-ൿ]+/g, manglishWord)
+    .split('\n').map(l => l.replace(/^(\s*)([a-z])/, (m, sp, ch) => sp + ch.toUpperCase())).join('\n');
+}
 
 /* ---------- data ---------- */
 function parseCsv(text){
@@ -338,10 +373,14 @@ function showSong(s){
   const actions = el('div', {className:'actions'});
   const vid = videoId(s.youtube);
   if (s.youtube) actions.append(el('a', {className:'btn yt', href:s.youtube, target:'_blank', rel:'noopener', textContent:'YouTube-ൽ കേൾക്കാം', onclick:() => { const f = $('view').querySelector('.player iframe'); if (f) f.src = f.src; }}));
+  const mg = el('button', {type:'button', className:'btn mg'});
+  actions.append(mg);
   if (s.lyrics && s.images.length) actions.append(el('button', {type:'button', className:'btn', textContent:'View Lyrics Photo', onclick:() => openViewer(s)}));
   view.append(actions);
   if (vid && navigator.onLine) view.append(videoBox(s, vid));
   view.dataset.key = pageKey(s);
+  const mgNote = el('p', {className:'mgnote', hidden:true});
+  view.append(mgNote);
 
   if (s.lyrics){
     view.append(el('div', {className:'size'},
@@ -356,6 +395,22 @@ function showSong(s){
       view.append(img);
     });
   } else view.append(el('p', {textContent:'ഈ പാട്ടിന്റെ വരികൾ ഇവിടെ ചേർത്തിട്ടില്ല.'}));
+
+  const paintManglish = on => {
+    mg.textContent = on ? 'Malayalam Lyrics' : 'Manglish Lyrics';
+    mg.setAttribute('aria-pressed', on);
+    const box = view.querySelector('.lyrics');
+    if (box){ box.textContent = on ? toManglish(s.lyrics) : s.lyrics; box.lang = on ? 'en' : 'ml'; }
+    mgNote.textContent = !s.lyrics ? 'Typed lyrics are not added for this song yet, so Manglish is not available. Please read the lyrics photo below.'
+      : 'Manglish is made automatically from the Malayalam lyrics. Some spellings may differ.';
+    mgNote.hidden = !on;
+  };
+  mg.onclick = () => {
+    const on = mg.getAttribute('aria-pressed') !== 'true';
+    if (s.lyrics) store.set('carol-manglish', on ? '1' : '0');
+    paintManglish(on);
+  };
+  paintManglish(!!s.lyrics && store.get('carol-manglish') === '1');
 
   const at = songs.indexOf(s);
   const step = (other, text) => other ? el('a', {className:'btn', href:'#song-' + other.id, textContent:text}) : el('span');
